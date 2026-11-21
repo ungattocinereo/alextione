@@ -2,12 +2,10 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import HeaderNav from "../components/HeaderNav.astro";
 import FooterSection from "../components/FooterSection.astro";
+import AboutHero from "../components/AboutHero.astro";
+import AboutSection from "../components/AboutSection.astro";
 import { locale } from "../lib/site";
 const { t, url } = locale(Astro.url.pathname);
-const intro = t(
-  "Tour leader and photographer from Naples.",
-  "Accompagnatore turistico e fotografo napoletano.",
-);
 ---
 
 <BaseLayout
@@ -16,21 +14,8 @@ const intro = t(
 >
   <HeaderNav />
   <main>
-    <header class="photo-lead">
-      <img
-        class="photo-lead__image about-portrait"
-        src="/images/hero-alex.webp"
-        alt="Alessandro Tione"
-      />
-      <div class="photo-lead__copy walk-heading">
-        <h1>
-          Alessandro
-          <br />
-          Tione
-        </h1>
-        <p>{intro}</p>
-      </div>
-    </header>
+    <AboutHero />
+    <AboutSection />
     <section class="about-story container">
       <h2>{t("Behind the lens", "Dietro l’obiettivo")}</h2>
       <p>
