@@ -4,7 +4,9 @@ const { t } = locale(Astro.url.pathname);
 
 // Change this ID to point the section at another YouTube video.
 const INTERVIEW_VIDEO_ID = "jw33eYrRo6I";
-const videoUrl = `https://www.youtube.com/watch?v=${INTERVIEW_VIDEO_ID}`;
+// Alex's part starts at 19:18.
+const INTERVIEW_START_SECONDS = 1158;
+const videoUrl = `https://www.youtube.com/watch?v=${INTERVIEW_VIDEO_ID}&t=${INTERVIEW_START_SECONDS}s`;
 ---
 <section class="section section--dark interview" id="interview" aria-labelledby="interview-title">
   <div class="container">

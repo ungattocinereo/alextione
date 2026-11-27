@@ -1,0 +1,134 @@
+---
+import { locale } from "../lib/site";
+const { t } = locale(Astro.url.pathname);
+
+const spreads = [1, 2, 3, 4].map((n) => ({
+  n,
+  src: `/images/press/rivista11-spread-${n}.webp`,
+}));
+
+const items = [
+  {
+    outlet: "Men’s Health Italia",
+    title: "Religionemonoteistica: il Maradona che non si vede",
+    date: "2026-10-05",
+    dateLabel: t("5 October 2026", "5 ottobre 2026"),
+    note: t(
+      "On the Maradona images Alex has photographed in Naples’ shops and alleys for eight years.",
+      "Le immagini di Maradona che Alex fotografa da otto anni nelle botteghe e nei vicoli di Napoli.",
+    ),
+    href: "https://www.menshealth.com/it/lifestyle/intrattenimento/a73954834/religionemonoteistica-maradona/",
+    cta: t("Read the article", "Leggi l’articolo"),
+  },
+  {
+    outlet: "Destination Calcio",
+    title: "Napoli: Where Football Is Religion | My Town My Team",
+    date: "2026-02-25",
+    dateLabel: t("25 February 2026", "25 febbraio 2026"),
+    note: t("YouTube interview. Alex speaks from 19:18.", "Intervista su YouTube. Alex parla dal minuto 19:18."),
+    href: "https://www.youtube.com/watch?v=jw33eYrRo6I&t=1158s",
+    cta: t("Watch from 19:18", "Guarda dal 19:18"),
+  },
+  {
+    outlet: "Forbes",
+    title: "A Napoli Story: Diego Maradona And Serie A Glory",
+    date: "2024-05-04",
+    dateLabel: t("4 May 2024", "4 maggio 2024"),
+    note: t("Feature by Joseph O’Sullivan on Maradona and Naples.", "Articolo di Joseph O’Sullivan su Maradona e Napoli."),
+    href: "https://www.forbes.com/sites/josephosullivan/2024/05/04/a-napoli-story-diego-maradona-and-serie-a-glory/",
+    cta: t("Read the article", "Leggi l’articolo"),
+  },
+  {
+    outlet: "ExtraTime Mag",
+    title: t("Instagram post", "Post su Instagram"),
+    date: "",
+    dateLabel: "",
+    note: t("Alex’s work featured on ExtraTime Mag’s Instagram.", "Il lavoro di Alex ripreso dal profilo Instagram di ExtraTime Mag."),
+    href: "https://www.instagram.com/p/DZAhB0JDTdh/",
+    cta: t("View the post", "Vedi il post"),
+  },
+];
+const newTab = t("(opens in a new tab)", "(si apre in una nuova scheda)");
+---
+
+<section class="press container" aria-labelledby="press-title">
+  <p class="eyebrow">{t("Press", "Stampa")}</p>
+  <h2 id="press-title">{t("In the press", "Dicono di me")}</h2>
+  <p class="press__lead">
+    {t(
+      "Magazines and media that have featured Alex and his work.",
+      "Riviste e media che hanno parlato di Alex e del suo lavoro.",
+    )}
+  </p>
+
+  <article class="press-feature">
+    <a class="press-feature__cover" href="/images/press/rivista11-cover.webp" target="_blank" rel="noreferrer">
+      <img src="/images/press/rivista11-cover.webp" width="834" height="1124" loading="lazy" decoding="async"
+        alt={t("Cover of Rivista11 (Undici) issue 60, January–February 2025", "Copertina di Rivista11 (Undici) numero 60, gennaio–febbraio 2025")} />
+      <span class="sr-only">{newTab}</span>
+    </a>
+    <div class="press-feature__body">
+      <p class="press__outlet">Rivista11 · Undici</p>
+      <h3>{t("Photo story from Argentina", "Servizio fotografico dall’Argentina")}</h3>
+      <p class="press__meta">{t("Issue no. 60 · January–February 2025 · Print", "Numero 60 · gennaio–febbraio 2025 · Cartaceo")}</p>
+      <p>
+        {t(
+          "Alex’s photographs of the Racing Avellaneda celebrations, published over four spreads in the printed issue.",
+          "Le fotografie di Alex dei festeggiamenti del Racing Avellaneda, pubblicate su quattro doppie pagine del numero cartaceo.",
+        )}
+      </p>
+      <ul class="press-spreads" role="list">
+        {spreads.map((s) => (
+          <li>
+            <a href={s.src} target="_blank" rel="noreferrer">
+              <img src={s.src} width="1600" height="1080" loading="lazy" decoding="async"
+                alt={t(`Rivista11 issue 60, spread ${s.n} of 4: photos by Alex Tione`, `Rivista11 numero 60, doppia pagina ${s.n} di 4: foto di Alex Tione`)} />
+              <span class="sr-only">{newTab}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </article>
+
+  <ul class="press-list" role="list">
+    {items.map((i) => (
+      <li class="press-card">
+        <p class="press__outlet">{i.outlet}</p>
+        <h3>{i.title}</h3>
+        {i.date && <p class="press__meta"><time datetime={i.date}>{i.dateLabel}</time></p>}
+        <p class="press-card__note">{i.note}</p>
+        <a class="press-card__link" href={i.href} target="_blank" rel="noreferrer">
+          {i.cta} ↗<span class="sr-only"> {newTab}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  .press { padding: clamp(3rem, 8vw, 6rem) 0; border-top: 1px solid var(--line-thin); }
+  .press h2 { font-family: "Oswald", sans-serif; font-size: clamp(2rem, 5vw, 3.25rem); text-transform: uppercase; letter-spacing: 0.02em; margin: 0.25rem 0 0.75rem; line-height: 1.05; }
+  .press h3 { font-family: "Oswald", sans-serif; font-weight: 500; font-size: clamp(1.25rem, 2.4vw, 1.6rem); line-height: 1.2; margin: 0.25rem 0 0.5rem; }
+  .press__lead { color: var(--text-muted); max-width: 40rem; margin: 0 0 2.5rem; }
+  .press__outlet { font: 600 0.8rem/1.4 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin: 0; }
+  .press__meta { font: 500 0.8rem/1.5 "JetBrains Mono", monospace; color: var(--text-muted); margin: 0 0 0.75rem; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .press-feature { display: grid; grid-template-columns: minmax(180px, 280px) 1fr; gap: clamp(1.5rem, 4vw, 3rem); align-items: start; padding-bottom: 2.5rem; margin-bottom: 2.5rem; border-bottom: 1px solid var(--line-thin); }
+  .press-feature__cover img { display: block; width: 100%; height: auto; border-radius: var(--control-radius); box-shadow: 0 8px 28px rgba(0,0,0,.18); }
+  .press-feature__body p { max-width: 42rem; }
+  .press-spreads { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+  .press-spreads img { display: block; width: 100%; height: auto; border-radius: var(--control-radius); transition: opacity 160ms; }
+  .press-spreads a:hover img { opacity: 0.88; }
+  .press-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--gap-cards); }
+  .press-card { display: flex; flex-direction: column; background: var(--bg-muted); border: 1px solid var(--line-thin); border-radius: var(--control-radius); padding: 1.5rem; }
+  .press-card__note { color: var(--text-muted); margin: 0 0 1.25rem; }
+  .press-card__link { margin-top: auto; font-weight: 600; color: var(--accent); text-decoration: none; display: inline-flex; min-height: 44px; align-items: center; }
+  .press-card__link:hover { color: var(--accent-hover); text-decoration: underline; }
+  .press a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  @media (max-width: 720px) {
+    .press-feature { grid-template-columns: 1fr; }
+    .press-feature__cover { max-width: 220px; }
+  }
+  @media (max-width: 420px) { .press-spreads { grid-template-columns: 1fr; } }
+</style>

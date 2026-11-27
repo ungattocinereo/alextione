@@ -5,13 +5,13 @@
 // a nod to Alex's first compact camera.
 import { locale } from "../lib/site";
 const { t } = locale(Astro.url.pathname);
-const photo = "/images/about-hero.webp";
+const photo = "/images/alex/argentina-mural.webp";
 ---
 
 <section class="about-hero" data-about-hero aria-labelledby="about-hero-title">
-  <img class="ah-photo ah-photo--mono" src={photo} alt="" width="1500" height="1200" fetchpriority="high" />
-  <img class="ah-photo ah-photo--color" src={photo} width="1500" height="1200"
-    alt={t("Alessandro Tione in a Napoli shirt in front of a wall of old newspaper clippings", "Alessandro Tione con la maglia del Napoli davanti a un muro di vecchi ritagli di giornale")} />
+  <img class="ah-photo ah-photo--mono" src={photo} alt="" width="1800" height="2398" fetchpriority="high" />
+  <img class="ah-photo ah-photo--color" src={photo} width="1800" height="2398"
+    alt={t("Alessandro Tione in an Argentina shirt on a Naples street, with a Maradona mural behind him", "Alessandro Tione con la maglia dell’Argentina in una strada di Napoli, alle spalle un murale di Maradona")} />
 
   <div class="ah-shade" aria-hidden="true"></div>
 
@@ -72,7 +72,7 @@ const photo = "/images/about-hero.webp";
     width: 100%;
     height: 100%;
     object-fit: cover;
-    object-position: 50% 22%;
+    object-position: 50% 60%;
     pointer-events: none;
   }
   .ah-photo--mono {
@@ -275,7 +275,7 @@ const photo = "/images/about-hero.webp";
 
   @media (max-width: 740px) {
     .about-hero { --r: clamp(5.5rem, 30vw, 8rem); min-height: 30rem; }
-    .ah-photo { object-position: 50% 15%; }
+    .ah-photo { object-position: 30% 50%; }
     .ah-scroll { display: none; }
     .ah-frame__rec { left: 1.9rem; }
     .ah-frame__count { right: 1.9rem; }
@@ -324,7 +324,8 @@ const photo = "/images/about-hero.webp";
     const size = () => hero.getBoundingClientRect();
     const home = () => {
       const r = size();
-      return { x: r.width * 0.5, y: r.height * (r.width < 741 ? 0.3 : 0.32) };
+      // Start on Alex's face (left of centre in this photo).
+      return r.width < 741 ? { x: r.width * 0.42, y: r.height * 0.42 } : { x: r.width * 0.33, y: r.height * 0.44 };
     };
     pos = home();
     target = { ...pos };

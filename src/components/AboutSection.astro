@@ -13,6 +13,11 @@ const { aboutMe } = siteContent;
       <h2>{t(aboutMe.title,'Sono Alex, guida turistica e fotografo a Napoli')}</h2>
     </div>
 
+    <figure class="about__photo">
+      <img src="/images/alex/shooting-mural.webp" width="1280" height="961" loading="lazy"
+        alt={t("Alex photographing a mural of Maradona as Che Guevara painted on a shop shutter", "Alex fotografa un murale di Maradona nei panni del Che dipinto su una saracinesca")} />
+    </figure>
+
     <div class="about__grid">
       <div class="about__bio">
         {
@@ -33,3 +38,18 @@ const { aboutMe } = siteContent;
     </div>
   </div>
 </section>
+
+<style>
+  .about__photo { margin: 2.5rem 0 0; }
+  .about__photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 21 / 9;
+    object-fit: cover;
+    object-position: 50% 60%;
+  }
+  @media (max-width: 740px) {
+    .about__photo img { aspect-ratio: 4 / 3; object-position: 70% 60%; }
+  }
+</style>

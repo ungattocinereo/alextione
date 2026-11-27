@@ -6,6 +6,7 @@ import FooterSection from "../components/FooterSection.astro";
 import BookFeature from "../components/BookFeature.astro";
 import BookFilm from "../components/BookFilm.astro";
 import BookRequest from "../components/BookRequest.astro";
+import BookFlip from "../components/BookFlip.astro";
 
 const { t, url } = locale(Astro.url.pathname);
 const details = [
@@ -32,6 +33,7 @@ const details = [
           <a class="book-link" href={url("/religione-monoteistica/")}>{t("About the photographic project", "Il progetto fotografico")} <span aria-hidden="true">→</span></a>
         </div>
       </section>
+      <BookFlip />
       <BookRequest />
     </main>
     <FooterSection />

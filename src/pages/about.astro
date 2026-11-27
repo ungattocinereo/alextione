@@ -4,6 +4,7 @@ import HeaderNav from "../components/HeaderNav.astro";
 import FooterSection from "../components/FooterSection.astro";
 import AboutHero from "../components/AboutHero.astro";
 import AboutSection from "../components/AboutSection.astro";
+import PressSection from "../components/PressSection.astro";
 import { locale } from "../lib/site";
 const { t, url } = locale(Astro.url.pathname);
 ---
@@ -39,6 +40,12 @@ const { t, url } = locale(Astro.url.pathname);
           "Ho collaborato con Serie A, Classic Soccer Jersey, Copa90, Rivista11, A Store Like 94, Art of Football, Trickett England, Tacchetee, NSS Magazine e The Culture Division.",
         )}
       </p>
+      <div class="about-frames">
+        <img src="/images/alex/alley.webp" width="1400" height="1051" loading="lazy"
+          alt={t("Alex seen from behind in a Napoli cap, walking down a narrow street", "Alex di spalle con il cappellino del Napoli in un vicolo")} />
+        <img src="/images/alex/tattoo.webp" width="1400" height="1051" loading="lazy"
+          alt={t("Alex's football tattoo on his calf", "Il tatuaggio a tema calcio sul polpaccio di Alex")} />
+      </div>
       <a class="walk-back" href={url("/photo-art/")}>
         {t("View my portfolio", "Guarda il portfolio")} ↗
       </a>
@@ -46,6 +53,19 @@ const { t, url } = locale(Astro.url.pathname);
         {t("Contact Alex", "Scrivi ad Alex")} ↗
       </button>
     </section>
+    <PressSection />
   </main>
   <FooterSection />
 </BaseLayout>
+
+<style>
+  .about-frames {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .75rem;
+    width: 100%;
+    margin: 1.5rem 0 1rem;
+  }
+  .about-frames img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+  @media (max-width: 520px) { .about-frames { grid-template-columns: 1fr; } }
+</style>

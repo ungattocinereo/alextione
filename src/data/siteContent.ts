@@ -155,7 +155,7 @@ export const siteContent = {
     title: "Alessandro Tione — Tour Guide & Photographer in Naples",
     description:
       "Licensed tour guide and photographer based in Naples. Walking tours through hidden alleys, street art, Maradona tributes, and authentic Neapolitan street food. Book your private tour or explore fine-art photography inspired by the soul of Napoli.",
-    image: "/images/hero-alex.webp"
+    image: "/images/hero-alex-hd.webp"
   },
   hero: {
     name: "Alessandro Tione",
